@@ -30,8 +30,10 @@ scale slider:hover {
   background-color: @vl_accent;
 }
 
+/* fg_faint, not fg_disabled: that one is tuned for labels and is within
+   1.07:1 of the active knob on the dark flavors. */
 scale:disabled slider {
-  background-color: @vl_fg_disabled;
+  background-color: @vl_fg_faint;
 }
 
 scale marks label {
@@ -73,7 +75,7 @@ export function contrastPairs(ctx) {
     },
     {
       label: "disabled scale slider",
-      fg: ctx.text.fg_disabled,
+      fg: ctx.text.fg_faint,
       bg: ctx.surface.bg_sunk,
       rule: "nontext",
       exempt: "WCAG 1.4.11 — inactive user-interface component",

@@ -15,6 +15,7 @@
 @define-color vl_fg_muted #404040;
 @define-color vl_fg_subtle #525252;
 @define-color vl_fg_disabled #737373;
+@define-color vl_fg_faint #898989;
 @define-color vl_border #d4d4d4;
 @define-color vl_border_subtle #e5e5e5;
 @define-color vl_border_strong #737373;
@@ -288,8 +289,10 @@ scale > trough > slider {
    system does not define. Rather than invent one, the knob stays legible in
    every state and gains no hover tint. */
 
+/* fg_faint, not fg_disabled: that one is tuned for labels and is within
+   1.07:1 of the active knob on the dark flavors. */
 scale:disabled > trough > slider {
-  background-color: @vl_fg_disabled;
+  background-color: @vl_fg_faint;
 }
 
 scale > marks label {

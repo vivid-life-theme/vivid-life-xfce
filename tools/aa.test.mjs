@@ -186,6 +186,26 @@ test("every exemption is still needed", () => {
   }
 });
 
+// The disabled greys are exempt from the contrast floor, so nothing above
+// notices when one drifts into the active control's colour.
+test("a disabled scale slider doesn't look active", () => {
+  for (const { flavor, variant } of allCombinations()) {
+    const pairs = modulePairsFor(flavor, variant);
+    for (const target of ["gtk3", "gtk4"]) {
+      const fg = (label) =>
+        pairs.find((p) => p.label === `${target}: ${label}`).fg;
+      const gap = contrastRatio(
+        fg("disabled scale slider"),
+        fg("scale slider over its trough"),
+      );
+      assert.ok(
+        gap >= 1.25,
+        `${target} ${flavor} ${variant}: disabled knob is only ${gap.toFixed(2)}:1 from the active one`,
+      );
+    }
+  }
+});
+
 // A module walk that silently returned nothing would pass vacuously.
 test("the module walk yields pairs for every flavor and variant", () => {
   for (const { flavor, variant } of allCombinations()) {
