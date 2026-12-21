@@ -24,6 +24,12 @@ button:disabled {
   color: @vl_fg_disabled;
 }
 
+/* Without this a checked, disabled button keeps the accent fill under the
+   disabled grey, down to 1.09:1. The sunk surface still reads as pressed. */
+button:checked:disabled {
+  background-color: @vl_bg_sunk;
+}
+
 button.suggested-action {
   background-color: @vl_accent;
   color: @vl_accent_on;
@@ -109,6 +115,13 @@ export function contrastPairs(ctx) {
       fg: ctx.accentOn,
       bg: ctx.semantic.danger,
       rule: "text",
+    },
+    {
+      label: "disabled checked button label",
+      fg: ctx.text.fg_disabled,
+      bg: ctx.surface.bg_sunk,
+      rule: "text",
+      exempt: "WCAG 1.4.3 — text in an inactive user-interface component",
     },
     {
       label: "disabled button label",

@@ -83,6 +83,12 @@ button:disabled {
   color: @vl_fg_disabled;
 }
 
+/* Without this a checked, disabled button keeps the accent fill under the
+   disabled grey, down to 1.09:1. The sunk surface still reads as pressed. */
+button:checked:disabled {
+  background-color: @vl_bg_sunk;
+}
+
 button.suggested-action {
   background-color: @vl_accent;
   color: @vl_accent_on;
