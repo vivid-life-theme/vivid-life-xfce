@@ -15,6 +15,7 @@
 @define-color vl_fg_muted #404040;
 @define-color vl_fg_subtle #525252;
 @define-color vl_fg_disabled #737373;
+@define-color vl_fg_faint #737373;
 @define-color vl_border #a3a3a3;
 @define-color vl_border_subtle #bdbdbd;
 @define-color vl_border_strong #404040;
@@ -112,6 +113,12 @@ button:checked {
 
 button:disabled {
   color: @vl_fg_disabled;
+}
+
+/* Without this a checked, disabled button keeps the accent fill under the
+   disabled grey, down to 1.09:1. The sunk surface still reads as pressed. */
+button:checked:disabled {
+  background-color: @vl_bg_sunk;
 }
 
 button.suggested-action {
@@ -288,8 +295,10 @@ scale > trough > slider {
    system does not define. Rather than invent one, the knob stays legible in
    every state and gains no hover tint. */
 
+/* fg_faint, not fg_disabled: that one is tuned for labels and is within
+   1.07:1 of the active knob on the dark flavors. */
 scale:disabled > trough > slider {
-  background-color: @vl_fg_disabled;
+  background-color: @vl_fg_faint;
 }
 
 scale > marks label {
@@ -403,6 +412,12 @@ checkbutton:disabled,
 check:disabled,
 radio:disabled {
   color: @vl_fg_disabled;
+}
+
+/* A menu's check is not inside a checkbutton, so the rule above would put
+   the disabled grey on its accent fill, down to 1.09:1. */
+check:checked:disabled {
+  color: @vl_accent_on;
 }
 
 notebook > header {

@@ -61,6 +61,12 @@ checkbutton:disabled,
 check:disabled,
 radio:disabled {
   color: @vl_fg_disabled;
+}
+
+/* A menu's check is not inside a checkbutton, so the rule above would put
+   the disabled grey on its accent fill, down to 1.09:1. */
+check:checked:disabled {
+  color: @vl_accent_on;
 }`;
 }
 

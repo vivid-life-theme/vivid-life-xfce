@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Design-system dependency bumped to 0.14.1 and all themes regenerated. Midnight and Twilight GTK3 selections are now a visible tint in the accent's hue instead of a dark smudge (the design system holds text on them to 3:1). The variant-coloured frame from 0.14.0 is not applied to Xfce yet.
+- Design-system dependency bumped to 0.15.1 and all themes regenerated.
 
 ### Added
 
@@ -20,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Labels of disabled controls are readable on Midnight and Twilight. They were 1.33:1 and 1.65:1 on a button; the design system's new `fg_disabled` clears 3:1.
+- A disabled GTK3/GTK4 scale's knob takes `fg_faint`, so it no longer matches the active knob. On Noon the two were already the same colour.
+- Checked, disabled GTK3/GTK4 buttons drop the accent fill for the sunk surface, and a checked, disabled GTK4 menu check keeps its accent-on mark. Both put the disabled grey on the accent.
 - Xfwm4 inactive title text used `text.fg_subtle`, which is 4.18:1 on Midnight and 4.16:1 on Dawn — below the 4.5:1 AA floor. It now uses `text.fg_muted`.
 - `themerc` emitted `active_shadow_color` and `inactive_shadow_color`, which Xfwm4 does not recognise and silently ignored.
 - Inactive window buttons were drawn at 50% opacity, making their contrast unverifiable. All button states now use flat pre-composited token colours.

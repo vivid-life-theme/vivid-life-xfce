@@ -186,6 +186,53 @@ test("every exemption is still needed", () => {
   }
 });
 
+// The colour a rendered stylesheet gives `property` in the rule for exactly
+// `selector`, with its @define-color reference resolved.
+function renderedColor(css, selector, property) {
+  const start = css.indexOf(`\n${selector} {`);
+  assert.ok(start >= 0, `no rule for ${selector}`);
+  const rule = css.slice(start, css.indexOf("}", start));
+  const [, name] = rule.match(new RegExp(`\\n  ${property}: @(\\w+);`));
+  return css.match(new RegExp(`@define-color ${name} (#\\w+);`))[1];
+}
+
+// Disabled colours are exempt from the contrast floor, so nothing above
+// notices when one drifts into the active control's colour or into its own
+// background. Read from the rendered CSS, not from contrastPairs.
+test("disabled sliders and checked buttons stay recognisable", () => {
+  const targets = [
+    [renderGtk3Css, "scale slider", "scale:disabled slider"],
+    [
+      renderGtk4Css,
+      "scale > trough > slider",
+      "scale:disabled > trough > slider",
+    ],
+  ];
+  for (const { flavor, variant } of allCombinations()) {
+    for (const [render, active, disabled] of targets) {
+      const block = flavorBlock(flavor);
+      const accent = resolveAccent(flavor, variant);
+      const css = render(block, accent, accentOn(flavor), variant);
+      const knobs = contrastRatio(
+        renderedColor(css, active, "background-color"),
+        renderedColor(css, disabled, "background-color"),
+      );
+      assert.ok(
+        knobs >= 1.25,
+        `${render.name} ${flavor} ${variant}: disabled knob is only ${knobs.toFixed(2)}:1 from the active one`,
+      );
+      const label = contrastRatio(
+        renderedColor(css, "button:disabled", "color"),
+        renderedColor(css, "button:checked:disabled", "background-color"),
+      );
+      assert.ok(
+        label >= 2.5,
+        `${render.name} ${flavor} ${variant}: disabled checked label is ${label.toFixed(2)}:1`,
+      );
+    }
+  }
+});
+
 // A module walk that silently returned nothing would pass vacuously.
 test("the module walk yields pairs for every flavor and variant", () => {
   for (const { flavor, variant } of allCombinations()) {

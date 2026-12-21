@@ -7,6 +7,7 @@ export function render(ctx) {
 @define-color vl_fg_muted ${ctx.text.fg_muted};
 @define-color vl_fg_subtle ${ctx.text.fg_subtle};
 @define-color vl_fg_disabled ${ctx.text.fg_disabled};
+@define-color vl_fg_faint ${ctx.text.fg_faint};
 @define-color vl_border ${ctx.border.default};
 @define-color vl_border_subtle ${ctx.border.subtle};
 @define-color vl_border_strong ${ctx.border.strong};
